@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>UFC Fighter Roster</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #0f0f0f;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            color: #cc0000;
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 6px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        /* ── Top 10 ranked list ── */
+        .ranked-list {
+            background-color: #1a1a1a;
+            border-radius: 10px;
+            padding: 24px 30px;
+            margin-bottom: 40px;
+            border-left: 4px solid #cc0000;
+        }
+
+        .ranked-list h2 {
+            color: #cc0000;
+            margin-bottom: 16px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .ranked-list ol {
+            padding-left: 20px;
+            line-height: 2;
+            color: #ddd;
+        }
+
+        .ranked-list ol li {
+            font-size: 0.95rem;
+        }
+
+        .ranked-list ol li span {
+            color: #00ff99;
+            font-weight: bold;
+            margin-left: 6px;
+        }
+
+        /* ── Dynamic fighter table ── */
+        .section-title {
+            color: #cc0000;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #1a1a1a;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        th {
+            background-color: #cc0000;
+            color: white;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: #222;
+        }
+
+        .record {
+            font-weight: bold;
+            color: #00ff99;
+        }
+
+        .nickname {
+            color: #888;
+            font-style: italic;
+            font-size: 0.85rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #555;
+            padding: 40px;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>🥊 UFC Fighter Roster</h1>
+    <p class="subtitle">My Favourite Fighters</p>
+
+    <!-- Static Top 10 Pound-for-Pound list -->
+    <div class="ranked-list">
+        <h2>⭐ Top Pound-for-Pound Fighters</h2>
+        <ol>
+            <li>Islam Makhachev <span>28-1</span></li>
+            <li>Ilia Topuria <span>17-0</span></li>
+            <li>Khamzat Chimaev <span>15-0</span></li>
+            <li>Alexander Volkanovski <span>29-4</span></li>
+            <li>Alex Pereira <span>15-3</span></li>
+            <li>Jon Jones <span>27-1</span></li>
+            <li>Sean O'Malley <span>18-2</span></li>
+            <li>Dricus Du Plessis <span>22-2</span></li>
+            <li>Charles Oliveira <span>34-10</span></li>
+            <li>Paddy Pimblett <span>22-3</span></li>
+        </ol>
+    </div>
+
+    <!-- Dynamic table from your MySQL DB via Spring Boot -->
+    <h2 class="section-title">📋 Fighter Database</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Nickname</th>
+                <th>Division</th>
+                <th>Record</th>
+                <th>Country</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Renders a row for each fighter from your DB -->
+            <tr th:each="fighter, stat : ${fighters}">
+                <td th:text="${stat.count}"></td>
+                <td th:text="${fighter.name}"></td>
+                <td class="nickname" th:text="${fighter.nickname} ?: '—'"></td>
+                <td th:text="${fighter.division}"></td>
+                <td class="record" th:text="${fighter.record}"></td>
+                <td th:text="${fighter.country} ?: '—'"></td>
+            </tr>
+
+            <!-- Shows if DB returns no fighters -->
+            <tr th:if="${#lists.isEmpty(fighters)}">
+                <td colspan="6" class="empty-state">No fighters found in database.</td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+</body>
+</html>

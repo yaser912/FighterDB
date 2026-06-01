@@ -1,0 +1,89 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #111;
+    color: white;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+}
+
+header {
+    padding: 30px 0;
+    text-align: center;
+    border-bottom: 2px solid #e10600;
+}
+
+header h1 {
+    color: #e10600;
+    font-size: 3rem;
+}
+
+header p {
+    margin-top: 10px;
+    color: #ccc;
+}
+
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.6;
+    color: #ccc;
+}
+
+button {
+    margin-top: 30px;
+    padding: 12px 24px;
+    border: none;
+    background-color: #e10600;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background-color: #b00400;
+}
+
+.fighters-preview {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 50px;
+    flex-wrap: wrap;
+}
+
+.fighter-card {
+    background-color: #1c1c1c;
+    padding: 20px;
+    border-radius: 10px;
+    width: 250px;
+    border: 1px solid #333;
+}
+
+.fighter-card h3 {
+    color: #e10600;
+    margin-bottom: 10px;
+}
+
+.fighter-card p {
+    margin-bottom: 8px;
+}
